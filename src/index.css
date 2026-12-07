@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-forest-900: #0D331F;
+  --color-forest-800: #144A2C;
+  --color-forest-700: #1B5E3A;
+  --color-forest-600: #237447;
+  --color-forest-100: #E5F1EA;
+  --color-forest-50: #F2F8F4;
+  --color-earth-700: #624224;
+  --color-earth-600: #7D552F;
+  --color-earth-100: #F4EFE8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: #0F1F16;
+    background-color: #F6F9F7;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    color: #0F1F16;
+    background-color: #F6F9F7;
+  }
+
+  /* Extra vertical breathing room for Telugu, Hindi, and regional Indic scripts */
+  html[lang="te"],
+  html[lang="hi"],
+  html[lang="ta"],
+  html[lang="kn"],
+  html[lang="mr"],
+  html[lang="bn"] {
+    line-height: 1.72;
+  }
+
+  html[lang="te"] h1,
+  html[lang="te"] h2,
+  html[lang="te"] h3,
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3 {
+    line-height: 1.38;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: #0F1F16;
+    text-wrap: balance;
+  }
+
+  label {
+    color: #16291E;
+  }
+
+  input, select, textarea {
+    color: #0F1F16;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #536B5D;
+    opacity: 1;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #1B5E3A;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean, readable scrollbars for sidebar, chat, and dealer panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #B6CABF transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #B6CABF;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #84A693;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

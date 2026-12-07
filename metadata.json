@@ -1,0 +1,12 @@
+{
+  "name": " SoilCare AI — Smart Soil Health \u0026 Farming Assistant",
+  "description": "AI-powered soil health analysis, lab report OCR, crop recommendation engine, plant and fruit scanner, profit and market analysis, multilingual voice assistant, and nearby fertilizer dealer finder.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
