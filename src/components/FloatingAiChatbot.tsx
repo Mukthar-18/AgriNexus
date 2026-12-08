@@ -239,7 +239,7 @@ export default function FloatingAiChatbot({
     audioController.stop();
     setError(null);
 
-    if (messages.length === 0) return;
+    if (messages.length === 0 || language === 'en') return;
 
     const toTranslate = messages.filter((m) => m.language !== language);
     if (toTranslate.length === 0) return;
@@ -248,7 +248,7 @@ export default function FloatingAiChatbot({
     apiRequest<{ translations: Record<string, string> }>('/api/translate', {
       method: 'POST',
       body: {
-        targetLanguage: language,
+        targetLang: language,
         texts: toTranslate.map((m) => m.content),
       },
     })

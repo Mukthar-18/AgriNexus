@@ -47,6 +47,7 @@ export default function ChatbotView({ language, history, voiceSpeed = 1.0 }: Cha
     if (prevLangRef.current === language) return;
     prevLangRef.current = language;
     audioController.stop();
+    if (language === 'en') return;
     const toTranslate = messages.filter((m) => m.language !== language);
     if (toTranslate.length === 0) return;
 
@@ -54,7 +55,7 @@ export default function ChatbotView({ language, history, voiceSpeed = 1.0 }: Cha
     apiRequest<{ translations: Record<string, string> }>('/api/translate', {
       method: 'POST',
       body: {
-        targetLanguage: language,
+        targetLang: language,
         texts: toTranslate.map((m) => m.content),
       },
     })

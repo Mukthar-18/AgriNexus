@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express, { type Request, type Response, type NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import multer from 'multer';
 import { z } from 'zod';
@@ -1129,7 +1130,11 @@ app.post('/api/reports/explain-language', requireAuth, aiLimiter, async (req: Au
 app.post('/api/reports/pdf-log', requireAuth, (req: AuthedRequest, res: Response) => {
   const title = typeof req.body?.title === 'string' ? req.body.title.trim().slice(0, 120) : 'AgriNexcus Report';
   const reportType = typeof req.body?.reportType === 'string' ? req.body.reportType.trim().slice(0, 40) : 'soil_analysis';
-  const referenceId = Number.isInteger(Number(req.body?.referenceId)) ? Number(req.body.referenceId) : null;
+  const rawRef = req.body?.referenceId;
+  const parsedRef =
+    rawRef === null || rawRef === undefined || rawRef === '' ? null : Number(rawRef);
+  const referenceId =
+    parsedRef !== null && Number.isInteger(parsedRef) && parsedRef > 0 ? parsedRef : null;
 
   const insert = db
     .prepare('INSERT INTO saved_pdf_reports (user_id, report_type, title, reference_id) VALUES (?, ?, ?, ?)')
@@ -1981,7 +1986,16 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start AgriNexcus server:', err);
-  process.exit(1);
-});
+export { app, startServer, validateFileMagicBytes };
+
+const isDirectRun =
+  !process.env.VITEST &&
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  startServer().catch((err) => {
+    console.error('Failed to start AgriNexcus server:', err);
+    process.exit(1);
+  });
+}

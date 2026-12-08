@@ -4,6 +4,22 @@ import os from 'os';
 import path from 'path';
 
 function openWritableDatabase(): Database.Database {
+  const overridePath = process.env.SQLITE_DB_PATH?.trim();
+  if (overridePath) {
+    if (overridePath !== ':memory:') {
+      const dir = path.dirname(path.resolve(overridePath));
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+    }
+    const instance = new Database(overridePath);
+    if (overridePath !== ':memory:') {
+      instance.pragma('journal_mode = WAL');
+    }
+    instance.pragma('foreign_keys = ON');
+    return instance;
+  }
+
   const candidates = [
     path.resolve(process.cwd(), 'data'),
     path.join(os.tmpdir(), 'agrinexcus-data'),
